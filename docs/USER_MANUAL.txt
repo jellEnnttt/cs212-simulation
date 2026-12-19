@@ -1,0 +1,134 @@
+CELLULAR AUTOMATA SIMULATOR - USER MANUAL
+CS 212 - Introduction to Computational Science, Sorsogon State University (CICT)
+=========================================================================
+
+1. PURPOSE AND CONCEPT
+----------------------
+This application lets you explore a cellular automaton: a grid of cells, each
+either ALIVE (blue) or DEAD (white). Every cell looks only at its 8 neighbours,
+and all cells update at the same time, step by step (one step = one
+"generation"). Very simple local rules can create surprisingly complex global
+behaviour such as oscillators, moving "gliders", and populations that grow or
+die out.
+
+Question the simulation explores:
+  "How do the starting density, starting pattern, rule and edge treatment
+   affect the number of live cells over time and the final outcome?"
+
+2. REQUIRED SOFTWARE AND HOW TO LAUNCH
+--------------------------------------
+Required: Python 3.9 or newer (tested with 3.13) with Tkinter.
+  - Windows/macOS: the installer from python.org already includes Tkinter.
+  - Linux (Ubuntu/Debian): sudo apt install python3-tk
+No other packages are needed.
+
+Launch (VS Code):
+  1. File > Open Folder... and choose the CS212_Simulation folder.
+  2. Open main.py and press the Run (triangle) button, OR open the
+     Terminal (Ctrl+`) and type:   python main.py
+     (use  python3 main.py  on macOS/Linux)
+Keep the 'assets' and 'docs' folders next to main.py (logos and this manual
+are loaded from them).
+
+3. INPUTS (allowed ranges)
+--------------------------
+Grid size            Whole number 10 to 100. The grid is size x size cells.
+Initial density %    Number 0 to 100. Chance that each cell starts alive.
+                     Used only when the starting pattern is "Random".
+Random seed          Whole number 0 to 2147483647. The same seed with the
+                     same settings always gives the same starting grid.
+Max generations      Whole number 1 to 10000. The run stops at this
+                     generation.
+Rule                 Drop-down. Bx/Sy means: a dead cell is BORN if its live
+                     neighbour count is in B; a live cell SURVIVES if the
+                     count is in S, otherwise it dies.
+                       Conway's Life  B3/S23
+                       HighLife       B36/S23
+                       Day & Night    B3678/S34678
+                       Seeds          B2/S (no cell ever survives)
+Starting pattern     Random, Glider, Blinker, Block, or Gosper glider gun
+                     (the gun needs grid size 40 or more).
+Wrap edges (torus)   Checked: the left edge touches the right edge and the
+                     top touches the bottom. Unchecked: outside cells count
+                     as dead.
+Speed                Slider, 1 to 30 generations per second.
+
+Invalid, empty or non-numeric entries show a warning message that explains
+what to fix. Nothing runs until the inputs are valid.
+
+4. CONTROLS
+-----------
+Start      Begins the run with the current inputs. Disabled while running so
+           two runs can never overlap.
+Pause /    Freezes the run; the button becomes "Resume" to continue.
+Resume
+Step       Advances exactly one generation (available when not running).
+Reset      Stops everything, reads the inputs again, rebuilds generation 0 and
+           clears the counters and graph.
+Help       Opens this manual.
+Mouse      At generation 0 (before Start) click a cell to toggle it.
+Inputs are locked while a run is active; Pause or Reset to change them.
+A run stops automatically on extinction (0 live cells), when the pattern is
+stable (no cell changed), or at Max generations.
+
+5. READING THE RESULTS
+----------------------
+Generation   Number of steps taken so far (time, in generations).
+Live cells   Number of alive cells, and the total number of cells.
+Density      Live cells as a percentage of the grid.
+Last step    Cells born and cells that died in the most recent generation.
+Graph        Live cells (vertical) versus generation (horizontal).
+The status bar at the bottom describes the current state.
+
+6. WORKED WALKTHROUGH
+---------------------
+Goal: see a glider move.
+  1. Set Grid size = 20, Rule = Conway's Life, Starting pattern = Glider,
+     Wrap edges = checked, Max generations = 200.
+  2. Press Reset. A small 5-cell shape appears in the middle.
+  3. Press Start. Move the Speed slider to about 8.
+  4. Watch: the shape travels diagonally and its shape returns to the same
+     form every 4 generations, shifted by one cell. The graph stays flat at
+     5 live cells because the glider keeps its size.
+  5. Press Pause, then Step a few times to see single generations, then
+     Resume. Press Reset to return to generation 0 with cleared results.
+
+Second experiment: Grid size = 40, Starting pattern = Random, Density = 30,
+Seed = 42, Max generations = 100. Press Reset then Start. The population
+begins at 467 cells and falls to 139 after 100 generations. Try Density = 10
+and Density = 50 and compare the graphs. Change the seed to see that another
+random start gives different (but similar-looking) results.
+
+7. ASSUMPTIONS AND LIMITATIONS
+------------------------------
+- Only two cell states (alive/dead) and only the 8 surrounding neighbours.
+- All cells update at exactly the same time; time moves in whole steps.
+- The grid is finite (10 to 100 cells wide). With wrap-around, the world is a
+  torus; without it, the edges are artificial walls of dead cells. Patterns
+  can behave differently near edges, so results depend on grid size.
+- It is a classroom model, not a model of real biology or real populations.
+- RANDOMNESS: random starts depend on the seed. A different seed or density
+  gives different outcomes; a single run is one example, not a guaranteed
+  result. Use the same seed to repeat an experiment exactly.
+- Large grids at high speed may run slower than the speed slider says,
+  because each generation must examine every cell.
+
+8. TROUBLESHOOTING
+------------------
+"No module named tkinter"     Install Tkinter (see section 2).
+Logos or manual not showing   Keep the 'assets' and 'docs' folders in the same
+                              folder as main.py.
+A warning box about an input  Read the message; fix the field and try again.
+Start button is greyed out    A run is active or has finished. Press Reset.
+Cannot click cells            Cells can only be toggled at generation 0 while
+                              not running. Press Reset first.
+Gosper glider gun error       Increase Grid size to 40 or more.
+Window too small              Maximise the window or lower the Grid size.
+
+9. CREDITS AND REFERENCES
+-------------------------
+- Conway's Game of Life, John H. Conway (1970); popularised by Martin
+  Gardner, Scientific American, October 1970.
+- Gosper glider gun pattern: R. W. Gosper et al. (public pattern, LifeWiki).
+- Built with Python and Tkinter (Python Software Foundation licence).
+- SorSU and CICT logos: official institutional images.
