@@ -1,0 +1,22 @@
+name: Build Windows app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pyinstaller
+      - run: python test_engine.py
+      - run: python -m PyInstaller --noconfirm --onefile --windowed --name CellularAutomataSimulator --add-data "assets;assets" --add-data "docs;docs" main.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CellularAutomataSimulator-windows
+          path: dist/CellularAutomataSimulator.exe
